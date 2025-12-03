@@ -1,0 +1,32 @@
+services:
+  db:
+    container_name: studentevaldb
+    image: mysql:8.0
+    ports:
+      - 3306:3306
+    environment:
+      MYSQL_DATABASE: studentevaldb
+      MYSQL_USER: springuser
+      MYSQL_PASSWORD: springpass
+      MYSQL_ROOT_PASSWORD: password123
+    volumes:
+      - db-data:/var/lib/mysql
+    networks:
+      - spring-db
+  student-eval-application:
+     container_name: student-eval
+     build:
+       context: .
+       dockerfile: Dockerfile
+     ports:
+       - '8080:8080'
+     depends_on:
+       - db
+     networks:
+       - spring-db
+networks:
+  spring-db:
+    driver: bridge
+
+volumes:
+  db-data:

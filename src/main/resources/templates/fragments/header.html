@@ -1,0 +1,40 @@
+<!-- templates/fragments/header.html -->
+<header class="bg-warning text-dark shadow-sm">
+  <div class="container d-flex justify-content-between align-items-center py-3">
+
+    <!-- Site Name -->
+    <h2 class="mb-0 fw-bold">Student Evaluation</h2>
+
+    <!-- Navigation as buttons -->
+    <nav class="d-flex align-items-center">
+      <a th:href="@{/}" class="btn btn-outline-dark me-2">Home</a>
+      <a th:href="@{/login}" class="btn btn-outline-dark me-2">Login</a>
+    </nav>
+
+  </div>
+</header>
+
+<!-- Optional CSS for hover effect -->
+<style>
+  header nav .btn {
+    font-weight: 500;
+    transition: transform 0.2s, opacity 0.2s;
+  }
+
+  header nav .btn:hover {
+    transform: translateY(-2px);
+    opacity: 0.85;
+  }
+
+  @media (max-width: 768px) {
+    nav {
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .container {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+  }
+</style>

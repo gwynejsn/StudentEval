@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{professor/layout}">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="'Evaluation Results: ' + ${course.name}">Evaluation Results</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+            padding-bottom: 2rem;
+        }
+
+        .question-card, .comment-card {
+            margin-bottom: 25px;
+            padding: 20px 25px;
+            border-radius: 12px;
+            background: #ffffff;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .bar-container {
+            background-color: #e9ecef;
+            border-radius: 10px;
+            overflow: hidden;
+            height: 24px;
+            margin-top: 8px;
+        }
+
+        .bar-fill {
+            height: 100%;
+            text-align: right;
+            padding-right: 8px;
+            color: #fff;
+            font-weight: 600;
+            line-height: 24px;
+        }
+
+        .question-header {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .answers-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 12px;
+            border-radius: 6px;
+            background-color: #f1f3f5;
+            margin-bottom: 6px;
+        }
+
+        .course-summary {
+            padding: 20px;
+            border-radius: 12px;
+            background: #fff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
+
+        .back-btn {
+            margin-top: 25px;
+        }
+
+        .comments-section {
+            margin-top: 50px;
+        }
+
+        .comment-question {
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .comment-item {
+            padding: 10px 15px;
+            margin-bottom: 8px;
+            background-color: #f1f3f5;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container-fluid" layout:fragment="content">
+    <div class="row">
+        <div class="col-md-9 offset-md-3 mt-4">
+
+            <!-- Course Header -->
+            <div class="mb-4">
+                <h2 class="fw-bold mb-1" th:text="${course.name} + ' (' + ${course.id} + ')'">Course Name (ID)</h2>
+                <p class="text-muted fs-6" th:text="${questionnaire.title}">Questionnaire Title</p>
+            </div>
+
+            <!-- Loop through each question -->
+            <div th:each="q : ${questionViews}" class="question-card">
+                <p class="question-header"><strong th:text="${q.questionText}">Question text</strong></p>
+
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span>Average Score:</span>
+                    <strong th:text="${q.averageScore}">0.0</strong>
+                </div>
+
+                <div class="bar-container">
+                    <div class="bar-fill"
+                         th:style="|width: ${q.barWidthPercent}%; background-color: ${avgColor}|"
+                         th:text="${q.averageScore}"></div>
+                </div>
+
+                <ul class="list-unstyled answers-list mt-3">
+                    <li th:each="a : ${q.answers}">
+                        <span>Score: <strong th:text="${a.score}">0</strong></span>
+                        <span th:if="${a.comment != null and a.comment != ''}">Comment available</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Comments Section -->
+            <div class="comments-section">
+                <h4>Comments</h4>
+                <div th:each="q : ${questionViews}" class="comment-card">
+                    <p class="comment-question" th:text="${q.questionText}">Question text</p>
+                    <div th:if="${#lists.isEmpty(q.answers)}">
+                        <p class="text-muted">No comments for this question.</p>
+                    </div>
+                    <div th:each="a : ${q.answers}" th:if="${a.comment != null and a.comment != ''}">
+                        <div class="comment-item" th:text="${a.comment}">Sample comment</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Overall Course Summary -->
+            <div class="course-summary mt-4" th:if="${avg != 0.0}">
+                <h5>Course Average</h5>
+                <div class="d-flex align-items-center gap-3">
+                    <span class="fs-4 fw-bold" th:text="${#numbers.formatDecimal(avg, 1, 1)}">0.0</span>
+                    <span th:text="${avgEmoji}" th:style="'font-size:1.5rem;color:' + ${avgColor}"></span>
+                </div>
+            </div>
+
+            <p class="text-muted mt-4" th:if="${avg == 0.0}">
+                No responses yet.
+            </p>
+
+            <!-- Back Button -->
+            <div class="back-btn">
+                <a th:href="@{/professor/dashboard}" class="btn btn-secondary btn-lg">Back to Dashboard</a>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

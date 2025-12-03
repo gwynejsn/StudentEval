@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{admin/layout}">
+<head>
+  <title>Dashboard</title>
+  <style>
+    /* Define a custom color scheme for better visibility (Matching Professor/Student styles) */
+    .dashboard-card {
+      background: #fff;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1); /* Slightly deeper shadow */
+      text-align: center;
+      transition: transform 0.2s; /* Hover effect */
+      min-height: 120px; /* Ensure cards have a similar height */
+    }
+    .dashboard-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    }
+    .dashboard-card h3 {
+      font-size: 2.5rem; /* Larger number */
+      font-weight: 700;
+      margin-bottom: 0;
+    }
+    .dashboard-card p {
+      font-size: 0.9rem;
+      color: #6c757d;
+    }
+    /* Style for the chart container */
+    .chart-card-height {
+      min-height: 350px;
+      max-height: 450px;
+    }
+  </style>
+</head>
+<body>
+
+<div layout:fragment="content">
+
+  <nav class="navbar navbar-light bg-white shadow-sm rounded mb-5 px-4 py-3">
+    <h1 class="mb-0 text-dark">Welcome, <span class="text-primary">Admin</span></h1>
+  </nav>
+
+  <div class="row mb-5">
+
+    <div class="col-md-3 mb-4">
+      <div class="dashboard-card border-start border-primary border-5 p-3">
+        <div class="d-flex align-items-center justify-content-between">
+          <div>
+            <h3 th:text="${adminDashboardCounts.students()}">0</h3>
+            <p class="mb-0 text-muted">Total Students</p>
+          </div>
+          <i class="fas fa-user-graduate fa-3x text-primary opacity-50"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3 mb-4">
+      <div class="dashboard-card border-start border-success border-5 p-3">
+        <div class="d-flex align-items-center justify-content-between">
+          <div>
+            <h3 th:text="${adminDashboardCounts.professors()}">0</h3>
+            <p class="mb-0 text-muted">Total Professors</p>
+          </div>
+          <i class="fas fa-chalkboard-teacher fa-3x text-success opacity-50"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3 mb-4">
+      <div class="dashboard-card border-start border-info border-5 p-3">
+        <div class="d-flex align-items-center justify-content-between">
+          <div>
+            <h3 th:text="${adminDashboardCounts.courses()}">0</h3>
+            <p class="mb-0 text-muted">Total Courses</p>
+          </div>
+          <i class="fas fa-book-open fa-3x text-info opacity-50"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3 mb-4">
+      <div class="dashboard-card border-start border-secondary border-5 p-3">
+        <div class="d-flex align-items-center justify-content-between">
+          <div>
+            <h3 th:text="${adminDashboardCounts.students() + adminDashboardCounts.professors() + adminDashboardCounts.courses()}">0</h3>
+            <p class="mb-0 text-muted">Total System Users & Courses</p>
+          </div>
+          <i class="fas fa-database fa-3x text-secondary opacity-50"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card shadow-sm mb-5">
+    <div class="card-header bg-light">
+      <h5 class="mb-0">System Entity Breakdown</h5>
+    </div>
+    <div class="card-body chart-card-height">
+      <canvas id="adminSystemChart"></canvas>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-12">
+      <div class="card shadow-sm">
+        <div class="card-header bg-light">
+          Recent System Activity
+        </div>
+        <div class="card-body">
+          <p class="text-muted mb-0">Display detailed administrative tables or logs here.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <script th:inline="javascript">
+    // 🚀 Injecting model data for Chart.js - STRICTLY using provided attributes
+    const totalStudents = /*[[${adminDashboardCounts.students()}]]*/ 0;
+    const totalProfessors = /*[[${adminDashboardCounts.professors()}]]*/ 0;
+    const totalCourses = /*[[${adminDashboardCounts.courses()}]]*/ 0;
+
+    const chartLabels = ['Students', 'Professors', 'Courses'];
+    const chartData = [totalStudents, totalProfessors, totalCourses];
+
+    const ctx = document.getElementById('adminSystemChart').getContext('2d');
+
+    const adminSystemChart = new Chart(ctx, {
+      type: 'doughnut',
+      data: {
+        labels: chartLabels,
+        datasets: [{
+          label: 'Total Entities',
+          data: chartData,
+          backgroundColor: [
+            'rgba(0, 123, 255, 0.7)', // Primary (Students)
+            'rgba(40, 167, 69, 0.7)',  // Success (Professors)
+            'rgba(23, 162, 184, 0.7)'  // Info (Courses)
+          ],
+          borderColor: [
+            'rgba(0, 123, 255, 1)',
+            'rgba(40, 167, 69, 1)',
+            'rgba(23, 162, 184, 1)'
+          ],
+          borderWidth: 1
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'right',
+          },
+          title: {
+            display: true,
+            text: 'User and Course Breakdown'
+          }
+        }
+      }
+    });
+  </script>
+
+</div>
+
+</body>
+</html>

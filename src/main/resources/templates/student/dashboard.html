@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{student/layout}">
+<head>
+    <title>Dashboard</title>
+    <style>
+        /* Define a custom color scheme for better visibility */
+        .dashboard-card {
+            background: #fff;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1); /* Slightly deeper shadow */
+            text-align: center;
+            transition: transform 0.2s; /* Hover effect */
+            min-height: 120px; /* Ensure cards have a similar height */
+        }
+        .dashboard-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+        }
+        .dashboard-card h3 {
+            font-size: 2.5rem; /* Larger number */
+            font-weight: 700;
+            margin-bottom: 0;
+        }
+        .dashboard-card p {
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+        .table-container {
+            margin-top: 30px;
+        }
+        /* Style for the list items that act like cards */
+        .evaluation-item {
+            background: #fff;
+            border-radius: 6px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            margin-bottom: 10px;
+            transition: all 0.2s;
+        }
+        .evaluation-item:hover {
+            background: #f8f9fa;
+        }
+    </style>
+</head>
+<body>
+<div layout:fragment="content">
+
+    <h1 class="mb-5 border-bottom pb-2">
+        Welcome, <span class="text-primary" th:text="${student.firstName}">Student</span>!
+    </h1>
+
+    <div class="row mb-5">
+
+        <div class="col-md-4 mb-4">
+            <div class="dashboard-card border-start border-primary border-5 p-3">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <h3 th:text="${courses.size()}">0</h3>
+                        <p class="mb-0 text-muted">Total Courses</p>
+                    </div>
+                    <i class="fas fa-book-open fa-3x text-primary opacity-50"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="dashboard-card border-start border-warning border-5 p-3">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <h3 th:text="${pendingEvaluations.size()}">0</h3>
+                        <p class="mb-0 text-muted">Pending Evaluations</p>
+                    </div>
+                    <i class="fas fa-clipboard-list fa-3x text-warning opacity-50"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="dashboard-card border-start border-success border-5 p-3">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <h3 th:text="${student.id}">S12345</h3>
+                        <p class="mb-0 text-muted">Student ID</p>
+                    </div>
+                    <i class="fas fa-id-card fa-3x text-success opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-5 table-container">
+        <div class="card-header bg-warning text-dark fw-bold">
+            <i class="fas fa-exclamation-triangle me-2"></i> Action Required: Pending Evaluations
+        </div>
+
+        <ul class="list-group list-group-flush">
+
+            <li class="list-group-item text-muted text-center p-4"
+                th:if="${#lists.isEmpty(pendingEvaluations)}">
+                <i class="fas fa-check-circle fa-2x mb-2 text-success"></i>
+                <p class="mb-0 fw-bold">No pending evaluations 🎉</p>
+            </li>
+
+            <li class="list-group-item evaluation-item"
+                th:each="eval : ${pendingEvaluations}">
+
+                <form th:action="@{/student/evaluation/evaluate}" method="post" class="d-flex justify-content-between align-items-center py-2">
+                    <div>
+                        <div class="fw-bold text-primary" th:text="${eval.courseName}">Course Name</div>
+                        <small class="text-muted">
+                            Professor: <span th:text="${eval.professorName}">Prof Name</span> |
+                            Year: <span th:text="${eval.schoolYear}">2025-2026</span>, Term: <span th:text="${eval.term}">1st</span>
+                        </small>
+                    </div>
+
+                    <input type="hidden" name="requiredEvaluationId" th:value="${eval.requiredEvaluation.id}" />
+
+                    <button type="submit" class="btn btn-warning btn-sm fw-bold">
+                        <i class="fas fa-edit me-1"></i> Answer Evaluation
+                    </button>
+                </form>
+            </li>
+        </ul>
+    </div>
+
+    <div class="card shadow-sm table-container">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">My Courses</h5>
+        </div>
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0">
+                <thead class="table-primary">
+                <tr>
+                    <th>Course Name</th>
+                    <th>Course ID</th>
+                    <th>Credits</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="course : ${courses}">
+                    <td th:text="${course.name}">Course Name</td>
+                    <td th:text="${course.id}">CS101</td>
+                    <td th:text="${course.credits}">0</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

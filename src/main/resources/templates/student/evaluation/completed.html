@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{student/layout}">
+<head>
+  <title>My Evaluations</title>
+</head>
+<body>
+<div layout:fragment="content">
+
+  <h1 class="mb-4 pb-2 border-bottom">
+    <i class="fas fa-check-circle text-success me-2"></i> Completed Evaluations
+  </h1>
+  <p class="text-muted mb-5">
+    Here are all your **submitted evaluations**. Use the actions below to review or modify your feedback.
+  </p>
+
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-light fw-bold">
+      My Evaluation History
+    </div>
+
+    <ul class="list-group list-group-flush">
+
+      <li class="list-group-item text-center text-muted py-4"
+          th:if="${#lists.isEmpty(completedEvaluations)}">
+        <i class="fas fa-box-open fa-3x text-secondary mb-3 opacity-50"></i>
+        <div class="fw-bold">No completed evaluations yet.</div>
+        <small>Once you submit one, it will appear here.</small>
+      </li>
+
+      <li class="list-group-item list-group-item-action py-3" th:each="eval : ${completedEvaluations}">
+        <div class="d-flex justify-content-between align-items-center">
+
+          <div class="me-3">
+            <div class="fw-bold text-dark mb-1" th:text="${eval.courseName}">Course Name</div>
+            <small class="text-muted d-block">
+              Professor: <span th:text="${eval.professorName}">Prof Name</span>
+            </small>
+            <small class="text-muted d-block">
+              <i class="far fa-calendar-alt me-1"></i>
+              <span th:text="${eval.schoolYear}">2025-2026</span>, Term: <span th:text="${eval.term}">1st</span>
+            </small>
+          </div>
+
+          <div class="d-flex gap-2 align-items-center">
+
+            <form th:action="@{/student/evaluation/reevaluate}" method="get" class="d-inline">
+              <input type="hidden" name="reqEvaluationId" th:value="${eval.id()}" />
+              <button type="submit" class="btn btn-outline-warning btn-sm">
+                <i class="fas fa-edit me-1"></i> Update
+              </button>
+            </form>
+
+            <form th:action="@{/student/evaluation/delete}" method="post" class="d-inline"
+                  onsubmit="return confirm('Are you sure you want to PERMANENTLY delete the evaluation for ' + this.querySelector('[data-course-name]').getAttribute('data-course-name') + '? This cannot be undone.');">
+              <input type="hidden" name="reqEvaluationId" th:value="${eval.id()}" />
+              <input type="hidden" data-course-name th:value="${eval.courseName}" />
+              <button type="submit" class="btn btn-outline-danger btn-sm">
+                <i class="fas fa-trash-alt me-1"></i> Delete
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </li>
+
+    </ul>
+  </div>
+
+</div>
+</body>
+</html>

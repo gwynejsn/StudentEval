@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: StudentEval
+    api:
+      version:
+        api/v1
+    admin:
+      username: admin@studenteval.com
+      password: 1234
+  datasource:
+    url: jdbc:mysql://db:3306/studentevaldb?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+    username: springuser
+    password: springpass
+  jpa:
+    hibernate:
+      ddl-auto: validate
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    baseline-on-migrate: true
+    user: springuser
+    password: springpass
+    baseline-description: 'init'
+    baseline-version: 0.0
+  thymeleaf:
+    prefix: classpath:/templates/
+    suffix: .html

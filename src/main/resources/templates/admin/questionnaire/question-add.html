@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{admin/layout}">
+
+<head>
+    <title>Add Question</title>
+</head>
+
+<body>
+
+<div layout:fragment="content">
+
+    <div class="container-fluid px-0">
+
+        <!-- Header -->
+        <nav class="navbar navbar-light bg-white shadow-sm rounded mb-4 px-3">
+            <h4 class="mb-0">Add New Question</h4>
+        </nav>
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+
+                <form th:action="@{/admin/questionnaire/question/add}" method="post">
+                    <input type="hidden" name="id" th:value="${id}"/>
+                    <!-- Question Text -->
+                    <div class="mb-3">
+                        <label class="form-label">Question Text</label>
+                        <textarea
+                                name="questionText"
+                                class="form-control"
+                                rows="3"
+                                placeholder="Enter your evaluation question..."
+                                required></textarea>
+                    </div>
+
+                    <!-- Order -->
+                    <div class="mb-3">
+                        <label class="form-label">Order Number</label>
+                        <input type="number"
+                               name="questionOrder"
+                               class="form-control"
+                               min="1"
+                               placeholder="1"
+                               required>
+                        <small class="text-muted">This determines the order in the questionnaire.</small>
+                    </div>
+
+                    <button type="submit" class="btn btn-success">Save</button>
+                    <a th:href="@{/admin/questionnaire/manage}" class="btn btn-secondary ms-2">Cancel</a>
+
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

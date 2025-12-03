@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{admin/layout}">
+
+<head>
+  <title>Students</title>
+</head>
+
+<body>
+
+<div layout:fragment="content">
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-light bg-white shadow-sm rounded mb-4 px-3">
+    <h4 class="mb-0">Manage Students</h4>
+  </nav>
+
+  <!-- Add Student Button -->
+  <div class="mb-3">
+    <a th:href="@{/admin/student/add}" class="btn btn-primary">Add Student</a>
+  </div>
+
+  <!-- Students Table -->
+  <div class="card shadow-sm mb-4">
+    <div class="card-header">
+      <h5 class="mb-0">Students</h5>
+    </div>
+    <div class="card-body">
+      <table class="table table-striped align-middle">
+        <thead>
+        <tr>
+          <th>ID</th>
+          <th>First Name</th>
+          <th>Last Name</th>
+          <th>Email</th>
+          <th>Enrollment Date</th>
+          <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="student : ${students}">
+          <td th:text="${student.id}"></td>
+          <td th:text="${student.firstName}"></td>
+          <td th:text="${student.lastName}"></td>
+          <td th:text="${student.email}"></td>
+          <td th:text="${student.enrollmentDate}"></td>
+          <td>
+            <a th:href="@{/admin/student/update/{id}(id=${student.id})}" class="btn btn-sm btn-warning me-1">Edit</a>
+            <a th:href="@{/admin/student/delete/{id}(id=${student.id})}"
+               class="btn btn-sm btn-danger"
+               th:attr="data-name=${student.firstName + ' ' + student.lastName}"
+               onclick="return confirm('Are you sure you want to delete student: ' + this.dataset.name + '?');">
+              Delete
+            </a>
+          </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(students)}">
+          <td colspan="7" class="text-center text-muted">No students found</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
